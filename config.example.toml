@@ -1,0 +1,18 @@
+# Copy to ~/.config/moodle-sync/config.toml, or set services.moodle-sync.settings in home-manager.
+
+# Your Moodle site.
+site = "https://moodle.example.edu"
+# Where course folders are created: <root>/<COURSE>/...
+root = "~/Library/Mobile Documents/com~apple~CloudDocs/courses"
+# Skip files larger than this.
+max_file_mb = 200
+
+# Enrolled courses (by short name) and linked GitHub repos (by URL substring) to leave out.
+skip = [
+  "ABC-101",
+  "github.com/example-org/old-course-project",
+]
+
+# Commands that print JSON lines {"url": ..., "dest": ...} for files Moodle only links to
+# indirectly. They run from this file's directory; dest is relative to root.
+# hooks = [["./my-hook.py"]]
